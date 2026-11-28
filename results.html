@@ -1,774 +1,500 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة الشرف وترتيب المدارس | المرجع الذهبي في تاريخ الأردن</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #0f2342;
-      --navy-light: #1a3660;
-      --gold: #d4a017;
-      --gold-light: #f5d77f;
-      --gold-bg: #fffbeb;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --green: #15803d;
-      --green-bg: #dcfce7;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Cairo', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding-bottom: 40px;
-    }
-
-    /* Header */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      color: #fff;
-      padding: 28px 18px 36px;
-      text-align: center;
-      border-bottom: 4px solid var(--gold);
-      box-shadow: 0 4px 20px rgba(15, 35, 66, 0.18);
-    }
-    .ministry-badge {
-      display: inline-block;
-      background: rgba(212, 160, 23, 0.18);
-      border: 1px solid rgba(212, 160, 23, 0.5);
-      color: var(--gold-light);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .hero h1 {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .hero h1 span { color: var(--gold-light); }
-    .hero p.subtitle {
-      font-size: 0.95rem;
-      color: #cbd5e1;
-      margin-bottom: 16px;
-    }
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn-exam {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--gold);
-      color: var(--navy);
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.92rem;
-      padding: 9px 20px;
-      border-radius: 10px;
-      transition: transform 0.15s, box-shadow 0.15s;
-      box-shadow: 0 3px 10px rgba(212, 160, 23, 0.35);
-    }
-    .btn-exam:hover { transform: translateY(-2px); }
-    .btn-refresh {
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 9px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .btn-refresh:hover { background: rgba(255,255,255,0.2); }
-
-    .container {
-      max-width: 960px;
-      margin: -20px auto 0;
-      padding: 0 14px;
-    }
-
-    /* Stats Summary */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .stat-card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 14px 10px;
-      text-align: center;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-    .stat-num {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--navy);
-      line-height: 1.2;
-    }
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    /* Filters & Tabs */
-    .controls-box {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .tab-btn {
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 800;
-      padding: 10px 8px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .exam-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .pill-btn {
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .pill-btn.active {
-      background: var(--gold-bg);
-      color: #92400e;
-      border-color: var(--gold);
-    }
-    .search-input {
-      flex: 1;
-      min-width: 200px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--navy); }
-
-    /* School Cards */
-    .hint-bar {
-      background: var(--gold-bg);
-      border: 1px solid #fde68a;
-      color: #92400e;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .school-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .school-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
-    }
-    .school-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-      box-shadow: 0 6px 16px rgba(15, 35, 66, 0.08);
-    }
-    .school-card.top-1 { border-color: #eab308; background: linear-gradient(to left, #fffbeb, #ffffff); }
-    .school-card.top-2 { border-color: #94a3b8; }
-    .school-card.top-3 { border-color: #d97706; }
-
-    .rank-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: #f1f5f9;
-      color: var(--navy);
-      font-weight: 900;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .top-1 .rank-badge { background: #fef08a; color: #854d0e; font-size: 1.25rem; }
-    .top-2 .rank-badge { background: #e2e8f0; color: #334155; font-size: 1.2rem; }
-    .top-3 .rank-badge { background: #ffedd5; color: #9a3412; font-size: 1.2rem; }
-
-    .school-info { flex: 1; min-width: 0; }
-    .school-name {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 3px;
-    }
-    .school-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .school-meta span strong { color: var(--text); }
-
-    .school-cta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-    .avg-pill {
-      background: var(--green-bg);
-      color: var(--green);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .open-school-link {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--navy-light);
-    }
-
-    /* Leaderboard Table */
-    .table-card {
-      background: var(--card);
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      overflow-x: auto;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: right;
-    }
-    th {
-      background: var(--navy);
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 800;
-      padding: 12px 12px;
-      white-space: nowrap;
-    }
-    td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr:nth-child(even) { background: #f8fafc; }
-    .score-chip {
-      display: inline-block;
-      background: var(--navy);
-      color: var(--gold-light);
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      direction: ltr;
-    }
-
-    /* School Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 1000;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--card);
-      width: 100%;
-      max-width: 720px;
-      max-height: 88vh;
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.28);
-      border: 2px solid var(--gold);
-    }
-    .modal-header {
-      background: var(--navy);
-      color: #fff;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .modal-header h2 {
-      font-size: 1.12rem;
-      font-weight: 900;
-      color: var(--gold-light);
-    }
-    .modal-close {
-      background: rgba(255,255,255,0.15);
-      border: none;
-      color: #fff;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.9rem;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .modal-body {
-      padding: 16px;
-      overflow-y: auto;
-    }
-    .modal-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .m-stat {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-    }
-    .m-stat strong { display: block; font-size: 1.15rem; color: var(--navy); }
-    .m-stat span { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    footer a { color: var(--navy); font-weight: 800; text-decoration: none; }
-
-    @media (max-width: 600px) {
-      .hero h1 { font-size: 1.35rem; }
-      .tabs { grid-template-columns: 1fr; }
-      .school-card { flex-direction: column; align-items: flex-start; }
-      .school-cta { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border); padding-top: 8px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المرجع الذهبي – لوحة الشرف وترتيب المدارس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مهيب ودافئ، كصفحة من الكتاب المطبوع نفسه
+   IDEA: ورقة امتحان وزاري أنيقة داخل غلاف «المرجع الذهبي»
+   PICTURE: نموذج التسجيل ثم ورقة السؤال نفسها هي الصورة
+   COLOUR and TYPE: عنابي 6B0212 مع ذهبي B08D57 على أبيض؛ الكوفي للعناوين والنسخ للمتن
+   LAYOUT: شريط عنابي بنقش هندسي، ثم عمود واحد هادئ بعرض 820 */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f2,#170d0f);--card:light-dark(#fff,#24161a);--ink:light-dark(#1d1416,#f3eae6);
+--muted:light-dark(#6d5f60,#b9a8a6);--line:light-dark(#e8ddd2,#3b2a2d);
+--wine:#6B0212;--wine2:light-dark(#6B0212,#d9727f);--gold:#B08D57;--goldsoft:light-dark(#f4ecdf,#33261c);
+--ok:light-dark(#1e6b3a,#7fd39a);--okbg:light-dark(#e8f4ec,#16301f);--bad:light-dark(#a3162a,#f08a96);--badbg:light-dark(#fbe9eb,#3a1a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Naskh Arabic",serif;overflow-x:clip}
+h1,h2,h3,.kufi,button,label,select,input{font-family:"Noto Kufi Arabic",sans-serif}
+.top{background:var(--wine);color:#fff;position:relative;overflow:hidden;border-bottom:4px solid var(--gold)}
+.top svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.13}
+.top .in{position:relative;max-width:820px;margin:auto;padding:clamp(26px,5vw,52px) max(5vw,18px) clamp(22px,4vw,40px)}
+.top .sub{font:600 14px "Noto Kufi Arabic";color:#e9cf9f;margin:0 0 6px}
+.top h1{margin:0;font-size:clamp(32px,6.5vw,50px);line-height:1.15;font-weight:800;text-wrap:balance}
+.top h1 span{color:#e9cf9f}
+.top p{margin:12px 0 0;font-size:16.5px;opacity:.93;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid rgba(233,207,159,.55);color:#f6e7c8;border-radius:99px;padding:3px 12px;font:600 13px "Noto Kufi Arabic"}
+.top .btn{margin-top:20px}
+main{max-width:820px;margin:auto;padding:clamp(18px,4vw,36px) max(4vw,14px) 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3.5vw,30px);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(60,10,20,.35);margin-bottom:18px}
+.note{background:var(--goldsoft);border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:15px;margin-bottom:18px}
+h2{font-size:22px;margin:0 0 4px;color:var(--wine2)}
+.orn{display:flex;align-items:center;gap:10px;color:var(--gold);margin:6px 0 16px}.orn i{flex:1;height:1px;background:var(--gold);opacity:.6}.orn b{width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.big div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:12px 8px;text-align:center}
+.big b{display:block;font:800 clamp(24px,5vw,32px)/1.1 "Noto Kufi Arabic";color:var(--wine2)}.big span{font:600 13px "Noto Kufi Arabic";color:var(--muted)}
+.prose p{margin:0 0 12px}.prose p:last-child{margin:0}
+.sign{font:700 15px "Noto Kufi Arabic";color:var(--wine2);text-align:left;margin-top:6px}
+.feat{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.feat li{display:flex;gap:12px;align-items:flex-start}
+.feat li i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font:700 14px "Noto Kufi Arabic";font-style:normal}
+.feat b{font-family:"Noto Kufi Arabic";font-size:15.5px}
+.warn{margin:0;padding-inline-start:20px}.warn li{margin-bottom:6px}
+.teacher{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.teacher .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--wine);color:#e9cf9f;display:grid;place-items:center;font:800 24px "Noto Kufi Arabic";border:3px solid var(--gold)}
+.teacher a{color:var(--wine2);font-weight:700}
+.f{margin-bottom:16px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}label em{color:var(--bad);font-style:normal}
+input,select{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent);outline-offset:2px;border-color:var(--gold)}
+.hint{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.err{color:var(--bad);font-size:14px;min-height:1.4em}
+.btn{appearance:none;border:0;border-radius:12px;min-height:48px;padding:10px 22px;font-weight:700;font-size:16px;cursor:pointer;background:var(--wine);color:#fff;transition:transform .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--wine2);border:1.5px solid var(--wine2)}
+.btn.gold{background:var(--gold);color:#2a1a08}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.mode{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.mode h3{margin:0;font-size:16px;color:var(--wine2)}.mode p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6;flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font:800 24px "Noto Kufi Arabic";color:var(--wine2)}.stat span{font-size:13px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font:600 14px "Noto Kufi Arabic";color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.q{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font:700 15px "Noto Kufi Arabic"}
+.stem{font-weight:700;font-size:19px;line-height:1.85}
+.tag{color:var(--wine2);font:600 13px "Noto Kufi Arabic";margin-top:4px}
+.src{color:var(--muted);font:500 12.5px "Noto Kufi Arabic";margin-top:4px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:16px/1.7 "Noto Naskh Arabic";cursor:pointer;min-height:52px}
+.opt .l{flex:none;font:700 15px "Noto Kufi Arabic";color:var(--wine2);width:24px}
+.opt:hover{border-color:var(--gold)}
+.opt.sel{border-color:var(--wine2);background:color-mix(in srgb,var(--wine2) 9%,var(--bg));box-shadow:inset 0 0 0 1px var(--wine2)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.why{margin-top:12px;border-radius:10px;padding:10px 14px;background:var(--goldsoft);font-size:15.5px}.why b{font-family:"Noto Kufi Arabic";color:var(--wine2)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:20px}
+.map button{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Noto Kufi Arabic";cursor:pointer}
+.map button.done{background:var(--goldsoft);border-color:var(--gold)}.map button.cur{outline:2px solid var(--wine2)}
+.result{text-align:center;border:2px solid var(--gold);border-radius:18px;padding:24px 18px;background:var(--card)}
+.result .score{font:800 clamp(52px,12vw,76px)/1 "Noto Kufi Arabic";color:var(--wine2);margin:10px 0}
+.result .score small{font-size:.4em;color:var(--muted)}
+.result dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:start;max-width:440px;margin:16px auto 0;font-size:15px}.result dt{color:var(--muted)}.result dd{margin:0;font-weight:700}
+.sig{margin-top:16px;font:600 14px "Noto Kufi Arabic";color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:22px 0 12px;flex-wrap:wrap}.tabs .btn{min-height:42px;padding:6px 16px;font-size:14px}
+.rv{border-top:1px dashed var(--line);padding:18px 0}.rv:first-child{border-top:0;padding-top:0}
+.modal{position:fixed;inset:0;background:rgba(20,5,8,.55);display:none;place-items:center;padding:16px;z-index:9}.modal.on{display:grid}
+.modal .card{max-width:420px;width:100%;margin:0}
+footer{text-align:center;font:500 13px "Noto Kufi Arabic";color:var(--muted);padding:24px 14px 34px;border-top:1px solid var(--line)}
+footer a{color:var(--wine2)}
+[hidden]{display:none!important}
+@media(max-width:600px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}.modes{grid-template-columns:minmax(0,1fr)}.stat b{font-size:20px}.stem{font-size:17.5px}.nav .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tch{margin:16px auto 6px;text-align:center}.tch img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #B08D57;box-shadow:0 6px 18px rgba(0,0,0,.35);display:block;margin:0 auto}.tch figcaption{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;margin-top:8px;color:#f6e7c8}
+.wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff!important;text-decoration:none;border-radius:999px;padding:8px 16px;font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:.95rem;box-shadow:0 4px 12px rgba(0,0,0,.25);margin:4px 0 10px}.wa b{font-weight:700;letter-spacing:.5px}
+.top .in{text-align:center}
+.role{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:1.05rem;color:#fff}.org{font-size:.92rem;opacity:.9}
+.top p{margin-inline:auto}
+.top .bk{font:800 clamp(19px,4.2vw,24px) "Noto Kufi Arabic";color:#fff;margin-top:8px;letter-spacing:.3px}
+.top .lvl{font-weight:700;color:#e9cf9f;margin-top:6px}
+.top .srcl{font-size:15px;line-height:1.8;margin-top:10px}
+.nums{display:flex;justify-content:center;gap:10px;margin:16px auto 0;max-width:460px}
+.nums div{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(233,207,159,.55);border-radius:12px;padding:10px 6px}
+.nums b{display:block;font:800 26px "Noto Kufi Arabic";color:#e9cf9f;line-height:1.2}
+.nums span{font-size:13.5px;opacity:.95}
+.sep{display:flex;align-items:center;gap:10px;max-width:300px;margin:22px auto 0;color:#B08D57}
+.sep i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#B08D57,transparent)}
+.sep em{font-style:normal;font-size:12px}
+.btn{text-align:center}
+</style>
+<style>
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tabs3 .btn{min-height:44px;padding:8px 10px;font-size:14.5px}
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{appearance:none;border:1.5px solid var(--line);background:var(--bg);color:var(--muted);border-radius:99px;padding:5px 14px;font:700 13.5px "Noto Kufi Arabic",sans-serif;cursor:pointer;min-height:36px}
+.pill.active{background:var(--goldsoft);color:var(--wine2);border-color:var(--gold)}
+.search-box{flex:1;min-width:210px}
+.school-list{display:grid;gap:12px}
+.school-item{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.school-item:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 22px -12px rgba(107,2,18,.3)}
+.school-item.top-1{border-color:var(--gold);border-width:2px;background:linear-gradient(to left,var(--goldsoft),var(--card))}
+.school-item.top-2{border-color:#9e958e}
+.school-item.top-3{border-color:#b87333}
+.rk{flex:none;width:42px;height:42px;border-radius:50%;background:var(--wine);color:#e9cf9f;border:2px solid var(--gold);display:grid;place-items:center;font:800 16px "Noto Kufi Arabic",sans-serif}
+.top-1 .rk{background:var(--gold);color:#2a1a08;font-size:19px}
+.s-main{flex:1;min-width:0}
+.s-title{font:800 16.5px/1.5 "Noto Kufi Arabic",sans-serif;color:var(--wine2);margin-bottom:2px}
+.s-meta{font:600 13.5px "Noto Kufi Arabic",sans-serif;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px}
+.s-meta b{color:var(--ink)}
+.s-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.avg-tag{background:var(--okbg);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:99px;padding:2px 12px;font:700 13.5px "Noto Kufi Arabic",sans-serif}
+.open-hint{font:700 13px "Noto Kufi Arabic",sans-serif;color:var(--wine2)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table.gold-tbl{width:100%;border-collapse:collapse;text-align:right}
+table.gold-tbl th{background:var(--wine);color:#f6e7c8;font:700 14px "Noto Kufi Arabic",sans-serif;padding:12px 12px;white-space:nowrap;border-bottom:2px solid var(--gold)}
+table.gold-tbl td{padding:11px 12px;border-bottom:1px solid var(--line);font-size:15.5px}
+table.gold-tbl tr:last-child td{border-bottom:none}
+table.gold-tbl tr:nth-child(even){background:color-mix(in srgb,var(--goldsoft) 45%,var(--card))}
+.mark-badge{display:inline-block;background:var(--goldsoft);color:var(--wine2);border:1px solid var(--gold);border-radius:8px;padding:2px 10px;font:700 14px "Noto Kufi Arabic",sans-serif;direction:ltr}
+.s-modal{position:fixed;inset:0;background:rgba(20,5,8,.62);display:none;place-items:center;padding:14px;z-index:20}
+.s-modal.on{display:grid}
+.s-modal .m-card{background:var(--card);border:2px solid var(--gold);border-radius:18px;width:100%;max-width:740px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.m-head{background:var(--wine);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px solid var(--gold)}
+.m-head h2{margin:0;color:#e9cf9f;font-size:19px}
+.m-body{padding:16px;overflow-y:auto}
+.empty-msg{text-align:center;padding:32px 14px;color:var(--muted);font:600 16px "Noto Kufi Arabic",sans-serif}
+@media(max-width:600px){
+  .tabs3{grid-template-columns:minmax(0,1fr)}
+  .school-item{flex-direction:column;align-items:flex-start}
+  .s-side{width:100%;flex-direction:row;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:8px}
+}
+</style>
 </head>
 <body>
+<header class="top">
+<svg class="pat" aria-hidden="true"><defs><pattern id="p" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M23 2 44 23 23 44 2 23Z M23 12 34 23 23 34 12 23Z" fill="none" stroke="#e9cf9f" stroke-width="1.2"/></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+<div class="in">
+<div class="sub">مديرية التربية والتعليم للواء الموقر</div>
+<h1>المرجع الذهبي <span>في تاريخ الأردن</span></h1>
+<div class="bk">لوحة الشرف وترتيب المدارس</div>
+<p class="kufi lvl">التوجيهي – جيل 2010 · الفصل الدراسي الأول</p>
+<p class="srcl">رصدٌ مباشر لنتائج طلبة لواء الموقر وترتيب المدارس في كتاب «المرجع الذهبي في تاريخ الأردن – بنك الأسئلة الوزارية».</p>
+<div class="nums"><div><b id="stat-students">–</b><span>طالباً وطالبة</span></div><div><b id="stat-schools">–</b><span>مدرسة مشاركة</span></div><div><b id="stat-attempts">–</b><span>اختباراً مُنجزاً</span></div></div>
+<div class="row" style="justify-content:center;margin-top:16px">
+  <a class="btn gold" href="index.html">العودة إلى صفحة الاختبار</a>
+  <button class="btn" type="button" onclick="loadResults()" style="border:1.5px solid rgba(233,207,159,.65);background:rgba(255,255,255,.1)">تحديث النتائج</button>
+</div>
+<div class="sep" aria-hidden="true"><i></i><em>◆</em><i></i></div>
+<figure class="tch"><img src="data:image/jpeg;base64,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" alt="الأستاذ وعد الوزان" width="132" height="132"><figcaption>الأستاذ وعد الوزان</figcaption></figure>
+<p><span class="role">معلّم مبحثَي التاريخ والجغرافيا</span><br><span class="org">وزارة التربية والتعليم الأردنية · خرّيج الجامعة الأردنية</span></p>
+<a class="wa" href="https://wa.me/962799768092" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span>تواصل عبر واتساب</span><b dir="ltr">0799768092</b></a>
 
-  <header class="hero">
-    <div class="ministry-badge">مديرية التربية والتعليم للواء الموقر</div>
-    <h1>لوحة الشرف في <span>تاريخ الأردن</span></h1>
-    <p class="subtitle">بنك الأسئلة الوزارية التوجيهي – جيل 2010 · إعداد الأستاذ وعد الوزان</p>
-    <div class="hero-actions">
-      <a href="index.html" class="btn-exam">📝 ابدأ الاختبار الآن</a>
-      <button class="btn-refresh" onclick="loadResults()">🔄 تحديث النتائج</button>
+</div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="tabs3">
+      <button class="btn" type="button" data-tab="schools" onclick="switchTab('schools')">ترتيب مدارس لواء الموقر</button>
+      <button class="btn ghost" type="button" data-tab="top-students" onclick="switchTab('top-students')">أوائل طلبة لواء الموقر</button>
+      <button class="btn ghost" type="button" data-tab="outside" onclick="switchTab('outside')">طلبة خارج لواء الموقر</button>
     </div>
-  </header>
 
-  <main class="container">
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-num" id="stat-students">–</div>
-        <div class="stat-label">طالب وطالبة</div>
+    <div class="filter-bar">
+      <div class="pills">
+        <button class="pill active" type="button" data-exam="all" onclick="setExamFilter('all')">جميع الاختبارات</button>
+        <button class="pill" type="button" data-exam="شامل" onclick="setExamFilter('شامل')">الاختبار الشامل (40)</button>
+        <button class="pill" type="button" data-exam="وزاري" onclick="setExamFilter('وزاري')">الاختبار الوزاري (57)</button>
       </div>
-      <div class="stat-card">
-        <div class="stat-num" id="stat-schools">–</div>
-        <div class="stat-label">مدرسة مشاركة</div>
+      <div class="search-box">
+        <input id="searchInput" placeholder="ابحث باسم المدرسة أو الطالب..." oninput="renderCurrentView()">
       </div>
-      <div class="stat-card">
-        <div class="stat-num" id="stat-attempts">–</div>
-        <div class="stat-label">اختبار مُنجز</div>
-      </div>
-    </section>
-
-    <section class="controls-box">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="schools" onclick="switchTab('schools')">🏫 ترتيب مدارس لواء الموقر</button>
-        <button class="tab-btn" data-tab="top-students" onclick="switchTab('top-students')">🏆 أوائل لواء الموقر</button>
-        <button class="tab-btn" data-tab="outside" onclick="switchTab('outside')">🌍 طلبة خارج اللواء</button>
-      </div>
-
-      <div class="filter-row">
-        <div class="exam-pills">
-          <button class="pill-btn active" data-exam="all" onclick="setExamFilter('all')">جميع الاختبارات</button>
-          <button class="pill-btn" data-exam="شامل" onclick="setExamFilter('شامل')">الاختبار الشامل (40)</button>
-          <button class="pill-btn" data-exam="وزاري" onclick="setExamFilter('وزاري')">الاختبار الوزاري (57)</button>
-        </div>
-        <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم المدرسة أو الطالب..." oninput="renderCurrentView()" />
-      </div>
-    </section>
-
-    <div id="contentArea">
-      <div class="empty-state">جارٍ تحميل النتائج وترتيب المدارس...</div>
     </div>
-  </main>
+  </section>
 
-  <!-- Modal لعرض طلاب المدرسة -->
-  <div class="modal-backdrop" id="schoolModal" onclick="closeModalOnBackdrop(event)">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="modalSchoolTitle">اسم المدرسة</h2>
-        <button class="modal-close" onclick="closeSchoolModal()">إغلاق ✕</button>
+  <div id="contentArea">
+    <div class="card empty-msg">جارٍ تحميل النتائج وترتيب المدارس...</div>
+  </div>
+</main>
+
+<div class="s-modal" id="schoolModal" role="dialog" aria-modal="true" onclick="closeModalOnBackdrop(event)">
+  <div class="m-card">
+    <div class="m-head">
+      <h2 id="modalSchoolTitle">اسم المدرسة</h2>
+      <button class="btn gold" type="button" onclick="closeSchoolModal()" style="min-height:38px;padding:4px 14px;font-size:14px">إغلاق ✕</button>
+    </div>
+    <div class="m-body">
+      <div class="stats" style="margin-top:0">
+        <div class="stat"><b id="mStatCount">0</b><span>عدد الطلبة</span></div>
+        <div class="stat"><b id="mStatTop">0%</b><span>أعلى علامة</span></div>
+        <div class="stat"><b id="mStatAvg">0%</b><span>متوسط المدرسة</span></div>
       </div>
-      <div class="modal-body">
-        <div class="modal-stats">
-          <div class="m-stat"><strong id="mStatCount">0</strong><span>عدد الطلبة</span></div>
-          <div class="m-stat"><strong id="mStatTop">0%</strong><span>أعلى علامة</span></div>
-          <div class="m-stat"><strong id="mStatAvg">0%</strong><span>متوسط المدرسة</span></div>
-        </div>
-        <input type="text" id="modalStudentSearch" class="search-input" style="width:100%; margin-bottom:12px;" placeholder="ابحث عن اسم طالب داخل هذه المدرسة..." oninput="renderModalStudents()" />
-        <div id="modalStudentsTable"></div>
+      <div class="f" style="margin-bottom:12px">
+        <input id="modalStudentSearch" placeholder="ابحث عن اسم طالب داخل هذه المدرسة..." oninput="renderModalStudents()">
       </div>
+      <div id="modalStudentsTable"></div>
     </div>
   </div>
+</div>
 
-  <footer>
-    المرجع الذهبي في تاريخ الأردن — إعداد الأستاذ: وعد الوزان · <a href="tel:0799768092">0799768092</a>
-  </footer>
+<footer>المرجع الذهبي في تاريخ الأردن — إعداد الأستاذ: وعد الوزان · <a href="https://wa.me/962799768092">0799768092</a></footer>
 
-  <script>
-    const SUPABASE_URL = "https://agosllfbhusscnwumuvy.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_S4IsUExFugmNFiw24bNpPw_iSz3wgv3";
+<script>
+const SUPABASE_URL = "https://agosllfbhusscnwumuvy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_S4IsUExFugmNFiw24bNpPw_iSz3wgv3";
 
-    let rawRecords = [];
-    let currentTab = "schools";
-    let examFilter = "all";
-    let activeSchoolName = "";
-    let activeSchoolStudents = [];
+let rawRecords = [];
+let currentTab = "schools";
+let examFilter = "all";
+let activeSchoolName = "";
+let activeSchoolStudents = [];
 
-    function normalizeText(str) {
-      return (str || "")
-        .trim()
-        .replace(/\s+/g, " ")
-        .replace(/[أإآ]/g, "ا")
-        .replace(/ة/g, "ه")
-        .replace(/ى/g, "ي");
-    }
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    function isMuwaqqar(district) {
-      const d = normalizeText(district);
-      return d.includes("الموقر") || d.includes("موقر") || d === "";
-    }
+function normalizeText(str) {
+  return (str || "")
+    .normalize("NFKC")
+    .replace(/[ً-ْـ]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
-    async function loadResults() {
-      const content = document.getElementById("contentArea");
-      content.innerHTML = '<div class="empty-state">جارٍ تحديث النتائج من قاعدة البيانات...</div>';
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/results?select=*&order=created_at.desc`, {
-          headers: {
-            "apikey": SUPABASE_KEY,
-            "Authorization": `Bearer ${SUPABASE_KEY}`
-          }
-        });
-        if (!res.ok) throw new Error("فشل الاتصال بقاعدة البيانات");
-        rawRecords = await res.json();
-        updateGlobalStats();
-        renderCurrentView();
-      } catch (err) {
-        content.innerHTML = `<div class="empty-state">تعذّر تحميل النتائج حالياً. تأكد من اتصالك بالإنترنت ثم اضغط «تحديث النتائج».</div>`;
+function isMuwaqqar(district) {
+  const d = normalizeText(district);
+  return d.includes("الموقر") || d.includes("موقر") || d === "";
+}
+
+async function loadResults() {
+  const content = document.getElementById("contentArea");
+  content.innerHTML = '<div class="card empty-msg">جارٍ تحديث النتائج من قاعدة البيانات...</div>';
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/results?select=*&order=created_at.desc`, {
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`
       }
-    }
+    });
+    if (!res.ok) throw new Error("فشل الاتصال");
+    rawRecords = await res.json();
+    updateGlobalStats();
+    renderCurrentView();
+  } catch (err) {
+    content.innerHTML = '<div class="card empty-msg">تعذّر تحميل النتائج حالياً. تأكّد من اتصالك بالإنترنت ثم اضغط «تحديث النتائج».</div>';
+  }
+}
 
-    function getFilteredRecords() {
-      return rawRecords.filter(r => {
-        if (examFilter === "all") return true;
-        const type = (r.exam_type || "");
-        if (examFilter === "شامل") return type.includes("شامل") && !type.includes("وزاري");
-        if (examFilter === "وزاري") return type.includes("وزاري");
-        return true;
+function getFilteredRecords() {
+  return rawRecords.filter(r => {
+    if (examFilter === "all") return true;
+    const type = (r.exam_type || "");
+    if (examFilter === "شامل") return type.includes("شامل") && !type.includes("وزاري");
+    if (examFilter === "وزاري") return type.includes("وزاري");
+    return true;
+  });
+}
+
+function getBestPerStudent(records) {
+  const map = new Map();
+  records.forEach(r => {
+    const pct = r.total > 0 ? (r.score / r.total) * 100 : 0;
+    const key = `${normalizeText(r.name)}||${normalizeText(r.school)}`;
+    const existing = map.get(key);
+    if (!existing || pct > existing.pct || (pct === existing.pct && r.score > existing.score)) {
+      map.set(key, {
+        ...r,
+        pct: Math.round(pct * 10) / 10
       });
     }
+  });
+  return Array.from(map.values()).sort((a, b) => b.pct - a.pct || b.score - a.score);
+}
 
-    // الاحتفاظ بأعلى علامة لكل طالب (حسب الاسم + المدرسة)
-    function getBestPerStudent(records) {
-      const map = new Map();
-      records.forEach(r => {
-        const pct = r.total > 0 ? (r.score / r.total) * 100 : 0;
-        const key = `${normalizeText(r.name)}||${normalizeText(r.school)}`;
-        const existing = map.get(key);
-        if (!existing || pct > existing.pct || (pct === existing.pct && r.score > existing.score)) {
-          map.set(key, {
-            ...r,
-            pct: Math.round(pct * 10) / 10
-          });
-        }
-      });
-      return Array.from(map.values()).sort((a, b) => b.pct - a.pct || b.score - a.score);
-    }
+function updateGlobalStats() {
+  const uniqueStudents = new Set(rawRecords.map(r => `${normalizeText(r.name)}||${normalizeText(r.school)}`));
+  const uniqueSchools = new Set(
+    rawRecords.filter(r => isMuwaqqar(r.district)).map(r => normalizeText(r.school)).filter(Boolean)
+  );
+  document.getElementById("stat-students").textContent = uniqueStudents.size;
+  document.getElementById("stat-schools").textContent = uniqueSchools.size;
+  document.getElementById("stat-attempts").textContent = rawRecords.length;
+}
 
-    function updateGlobalStats() {
-      const uniqueStudents = new Set(rawRecords.map(r => `${normalizeText(r.name)}||${normalizeText(r.school)}`));
-      const uniqueSchools = new Set(
-        rawRecords.filter(r => isMuwaqqar(r.district)).map(r => normalizeText(r.school)).filter(Boolean)
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".tabs3 .btn").forEach(b => {
+    b.className = b.dataset.tab === tab ? "btn" : "btn ghost";
+  });
+  renderCurrentView();
+}
+
+function setExamFilter(filter) {
+  examFilter = filter;
+  document.querySelectorAll(".pill").forEach(b => {
+    b.classList.toggle("active", b.dataset.exam === filter);
+  });
+  renderCurrentView();
+}
+
+function renderCurrentView() {
+  const content = document.getElementById("contentArea");
+  const query = normalizeText(document.getElementById("searchInput").value);
+  const filtered = getFilteredRecords();
+
+  if (filtered.length === 0) {
+    content.innerHTML = '<div class="card empty-msg">لا توجد نتائج مسجلة في هذا التصنيف حتى الآن. كن أول المتفوّقين!</div>';
+    return;
+  }
+
+  if (currentTab === "schools") {
+    const muwaqqarRecords = filtered.filter(r => isMuwaqqar(r.district));
+    const bestStudents = getBestPerStudent(muwaqqarRecords);
+
+    const schoolMap = new Map();
+    bestStudents.forEach(st => {
+      const sKey = normalizeText(st.school) || "غير محدد";
+      if (!schoolMap.has(sKey)) {
+        schoolMap.set(sKey, {
+          displayName: st.school.trim(),
+          students: []
+        });
+      }
+      schoolMap.get(sKey).students.push(st);
+    });
+
+    let schools = Array.from(schoolMap.values()).map(s => {
+      const count = s.students.length;
+      const sumPct = s.students.reduce((acc, x) => acc + x.pct, 0);
+      const avgPct = Math.round((sumPct / count) * 10) / 10;
+      const topPct = s.students[0]?.pct || 0;
+      return { ...s, count, avgPct, topPct };
+    });
+
+    schools.sort((a, b) => b.avgPct - a.avgPct || b.count - a.count);
+
+    if (query) {
+      schools = schools.filter(s =>
+        normalizeText(s.displayName).includes(query) ||
+        s.students.some(st => normalizeText(st.name).includes(query))
       );
-      document.getElementById("stat-students").textContent = uniqueStudents.size;
-      document.getElementById("stat-schools").textContent = uniqueSchools.size;
-      document.getElementById("stat-attempts").textContent = rawRecords.length;
     }
 
-    function switchTab(tab) {
-      currentTab = tab;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      renderCurrentView();
+    if (schools.length === 0) {
+      content.innerHTML = '<div class="card empty-msg">لا توجد مدرسة مطابقة لبحثك.</div>';
+      return;
     }
 
-    function setExamFilter(filter) {
-      examFilter = filter;
-      document.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b.dataset.exam === filter));
-      renderCurrentView();
-    }
-
-    function renderCurrentView() {
-      const content = document.getElementById("contentArea");
-      const query = normalizeText(document.getElementById("searchInput").value);
-      const filtered = getFilteredRecords();
-
-      if (filtered.length === 0) {
-        content.innerHTML = '<div class="empty-state">لا توجد نتائج مسجلة في هذا التصنيف حتى الآن. كن أول المتفوّقين!</div>';
-        return;
-      }
-
-      if (currentTab === "schools") {
-        const muwaqqarRecords = filtered.filter(r => isMuwaqqar(r.district));
-        const bestStudents = getBestPerStudent(muwaqqarRecords);
-
-        // تجميع حسب المدرسة
-        const schoolMap = new Map();
-        bestStudents.forEach(st => {
-          const sKey = normalizeText(st.school) || "غير محدد";
-          if (!schoolMap.has(sKey)) {
-            schoolMap.set(sKey, {
-              displayName: st.school.trim(),
-              students: []
-            });
-          }
-          schoolMap.get(sKey).students.push(st);
-        });
-
-        let schools = Array.from(schoolMap.values()).map(s => {
-          const count = s.students.length;
-          const sumPct = s.students.reduce((acc, x) => acc + x.pct, 0);
-          const avgPct = Math.round((sumPct / count) * 10) / 10;
-          const topPct = s.students[0]?.pct || 0;
-          return {
-            ...s,
-            count,
-            avgPct,
-            topPct
-          };
-        });
-
-        // ترتيب المدارس حسب متوسط الأداء ثم عدد المشاركين
-        schools.sort((a, b) => b.avgPct - a.avgPct || b.count - a.count);
-
-        if (query) {
-          schools = schools.filter(s =>
-            normalizeText(s.displayName).includes(query) ||
-            s.students.some(st => normalizeText(st.name).includes(query))
-          );
-        }
-
-        if (schools.length === 0) {
-          content.innerHTML = '<div class="empty-state">لا توجد مدرسة مطابقة لبحثك.</div>';
-          return;
-        }
-
-        let html = '<div class="hint-bar">💡 اضغط على اسم أي مدرسة لعرض ترتيب طلابها وعلاماتهم بالتفصيل</div>';
-        html += '<div class="school-list">';
-        schools.forEach((s, idx) => {
-          const rank = idx + 1;
-          const rankIcon = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : rank;
-          const topClass = rank <= 3 ? `top-${rank}` : "";
-          html += `
-            <div class="school-card ${topClass}" onclick="openSchoolModal('${s.displayName.replace(/'/g, "\\'")}')">
-              <div class="rank-badge">${rankIcon}</div>
-              <div class="school-info">
-                <div class="school-name">${s.displayName}</div>
-                <div class="school-meta">
-                  <span>👥 المشاركون: <strong>${s.count}</strong></span>
-                  <span>⭐ أعلى علامة: <strong>${s.topPct}%</strong></span>
-                </div>
-              </div>
-              <div class="school-cta">
-                <span class="avg-pill">المتوسط: ${s.avgPct}%</span>
-                <span class="open-school-link">عرض ترتيب الطلاب ⬅</span>
-              </div>
+    let html = '<div class="note kufi" style="text-align:center">اضغط على اسم أي مدرسة لعرض ترتيب طلابها وعلاماتهم بالتفصيل</div>';
+    html += '<div class="school-list">';
+    schools.forEach((s, idx) => {
+      const rank = idx + 1;
+      const topClass = rank <= 3 ? `top-${rank}` : "";
+      const safeName = s.displayName.replace(/\/g, "\\").replace(/'/g, "\'");
+      html += `
+        <div class="school-item ${topClass}" onclick="openSchoolModal('${safeName}')">
+          <div class="rk">${rank}</div>
+          <div class="s-main">
+            <div class="s-title">${esc(s.displayName)}</div>
+            <div class="s-meta">
+              <span>المشاركون: <b>${s.count}</b></span>
+              <span>أعلى علامة: <b>${s.topPct}%</b></span>
             </div>
-          `;
-        });
-        html += '</div>';
-        content.innerHTML = html;
-
-      } else if (currentTab === "top-students") {
-        let students = getBestPerStudent(filtered.filter(r => isMuwaqqar(r.district)));
-        if (query) {
-          students = students.filter(s => normalizeText(s.name).includes(query) || normalizeText(s.school).includes(query));
-        }
-        content.innerHTML = buildStudentsTable(students.slice(0, 50), true);
-
-      } else if (currentTab === "outside") {
-        let students = getBestPerStudent(filtered.filter(r => !isMuwaqqar(r.district)));
-        if (query) {
-          students = students.filter(s =>
-            normalizeText(s.name).includes(query) ||
-            normalizeText(s.school).includes(query) ||
-            normalizeText(s.district).includes(query)
-          );
-        }
-        content.innerHTML = buildStudentsTable(students.slice(0, 50), true, true);
-      }
-    }
-
-    function buildStudentsTable(students, showSchool = false, showDistrict = false) {
-      if (students.length === 0) {
-        return '<div class="empty-state">لا توجد نتائج مطابقة للعرض.</div>';
-      }
-      let rows = students.map((st, idx) => {
-        const rank = idx + 1;
-        const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : rank;
-        return `
-          <tr>
-            <td><strong>${medal}</strong></td>
-            <td><strong>${st.name}</strong></td>
-            ${showSchool ? `<td>${st.school}${showDistrict && st.district ? ` <small style="color:#64748b">(${st.district})</small>` : ""}</td>` : ""}
-            <td>${st.exam_type || "اختبار"}</td>
-            <td><span class="score-chip">${st.score} / ${st.total} (${st.pct}%)</span></td>
-          </tr>
-        `;
-      }).join("");
-
-      return `
-        <div class="table-card">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>اسم الطالب / الطالبة</th>
-                ${showSchool ? "<th>المدرسة</th>" : ""}
-                <th>نوع الاختبار</th>
-                <th>أعلى علامة</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
+          </div>
+          <div class="s-side">
+            <span class="avg-tag">متوسط المدرسة: ${s.avgPct}%</span>
+            <span class="open-hint">عرض ترتيب الطلاب ⬅</span>
+          </div>
         </div>
       `;
-    }
+    });
+    html += '</div>';
+    content.innerHTML = html;
 
-    function openSchoolModal(schoolName) {
-      activeSchoolName = schoolName;
-      const filtered = getFilteredRecords().filter(r =>
-        isMuwaqqar(r.district) && normalizeText(r.school) === normalizeText(schoolName)
+  } else if (currentTab === "top-students") {
+    let students = getBestPerStudent(filtered.filter(r => isMuwaqqar(r.district)));
+    if (query) {
+      students = students.filter(s => normalizeText(s.name).includes(query) || normalizeText(s.school).includes(query));
+    }
+    content.innerHTML = buildStudentsTable(students.slice(0, 50), true, false);
+
+  } else if (currentTab === "outside") {
+    let students = getBestPerStudent(filtered.filter(r => !isMuwaqqar(r.district)));
+    if (query) {
+      students = students.filter(s =>
+        normalizeText(s.name).includes(query) ||
+        normalizeText(s.school).includes(query) ||
+        normalizeText(s.district).includes(query)
       );
-      activeSchoolStudents = getBestPerStudent(filtered);
-
-      document.getElementById("modalSchoolTitle").textContent = schoolName;
-      document.getElementById("modalStudentSearch").value = "";
-
-      const count = activeSchoolStudents.length;
-      const topPct = count > 0 ? activeSchoolStudents[0].pct : 0;
-      const avgPct = count > 0 ? Math.round((activeSchoolStudents.reduce((a, b) => a + b.pct, 0) / count) * 10) / 10 : 0;
-
-      document.getElementById("mStatCount").textContent = count;
-      document.getElementById("mStatTop").textContent = topPct + "%";
-      document.getElementById("mStatAvg").textContent = avgPct + "%";
-
-      renderModalStudents();
-      document.getElementById("schoolModal").classList.add("open");
     }
+    content.innerHTML = buildStudentsTable(students.slice(0, 50), true, true);
+  }
+}
 
-    function renderModalStudents() {
-      const q = normalizeText(document.getElementById("modalStudentSearch").value);
-      const list = q
-        ? activeSchoolStudents.filter(st => normalizeText(st.name).includes(q))
-        : activeSchoolStudents;
-      document.getElementById("modalStudentsTable").innerHTML = buildStudentsTable(list, false, false);
-    }
+function buildStudentsTable(students, showSchool = false, showDistrict = false) {
+  if (students.length === 0) {
+    return '<div class="card empty-msg">لا توجد نتائج مطابقة للعرض.</div>';
+  }
+  let rows = students.map((st, idx) => {
+    const rank = idx + 1;
+    return `
+      <tr>
+        <td class="kufi"><b>${rank}</b></td>
+        <td><b>${esc(st.name)}</b></td>
+        ${showSchool ? `<td>${esc(st.school)}${showDistrict && st.district ? ` <span style="color:var(--muted);font-size:13.5px">(لواء ${esc(st.district)})</span>` : ""}</td>` : ""}
+        <td class="kufi" style="font-size:13.5px;color:var(--muted)">${esc(st.exam_type || "اختبار")}</td>
+        <td><span class="mark-badge">${st.score} / ${st.total} (${st.pct}%)</span></td>
+      </tr>
+    `;
+  }).join("");
 
-    function closeSchoolModal() {
-      document.getElementById("schoolModal").classList.remove("open");
-    }
+  return `
+    <div class="tbl-wrap">
+      <table class="gold-tbl">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>اسم الطالب / الطالبة</th>
+            ${showSchool ? "<th>المدرسة</th>" : ""}
+            <th>نوع الاختبار</th>
+            <th>أعلى علامة</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
 
-    function closeModalOnBackdrop(e) {
-      if (e.target.id === "schoolModal") closeSchoolModal();
-    }
+function openSchoolModal(schoolName) {
+  activeSchoolName = schoolName;
+  const filtered = getFilteredRecords().filter(r =>
+    isMuwaqqar(r.district) && normalizeText(r.school) === normalizeText(schoolName)
+  );
+  activeSchoolStudents = getBestPerStudent(filtered);
 
-    loadResults();
-  </script>
+  document.getElementById("modalSchoolTitle").textContent = schoolName;
+  document.getElementById("modalStudentSearch").value = "";
+
+  const count = activeSchoolStudents.length;
+  const topPct = count > 0 ? activeSchoolStudents[0].pct : 0;
+  const avgPct = count > 0 ? Math.round((activeSchoolStudents.reduce((a, b) => a + b.pct, 0) / count) * 10) / 10 : 0;
+
+  document.getElementById("mStatCount").textContent = count;
+  document.getElementById("mStatTop").textContent = topPct + "%";
+  document.getElementById("mStatAvg").textContent = avgPct + "%";
+
+  renderModalStudents();
+  document.getElementById("schoolModal").classList.add("on");
+}
+
+function renderModalStudents() {
+  const q = normalizeText(document.getElementById("modalStudentSearch").value);
+  const list = q
+    ? activeSchoolStudents.filter(st => normalizeText(st.name).includes(q))
+    : activeSchoolStudents;
+  document.getElementById("modalStudentsTable").innerHTML = buildStudentsTable(list, false, false);
+}
+
+function closeSchoolModal() {
+  document.getElementById("schoolModal").classList.remove("on");
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target.id === "schoolModal") closeSchoolModal();
+}
+
+loadResults();
+</script>
 </body>
 </html>
