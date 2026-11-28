@@ -159,7 +159,7 @@ footer a{color:var(--wine2)}
 </section>
 </div>
 
-<div class="note" id="start">نسخة تجريبية: النتائج تُحفظ على هذا الجهاز فقط إلى أن يُربط الموقع بقاعدة البيانات.</div>
+<div class="note" id="start" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px"><span>🏆 <b>لوحة الشرف المباشرة:</b> تُرصد نتائج الطلبة وترتيب مدارس لواء الموقر تلقائياً فور تسليم الاختبار.</span><a class="btn gold" href="results.html" style="min-height:40px;padding:6px 16px;font-size:14.5px">عرض النتائج وترتيب المدارس ⬅</a></div>
 
 <section id="vLogin" class="card">
 <h2>بيانات الطالب</h2>
@@ -219,6 +219,7 @@ footer a{color:var(--wine2)}
 <div class="row" style="justify-content:center;margin-top:16px">
 <button class="btn" id="bAgain">اختبار شامل جديد</button>
 <button class="btn ghost" id="bPractice">تدرّب على أخطائك</button>
+<a class="btn gold" href="results.html">لوحة الشرف وترتيب المدارس</a>
 <button class="btn ghost" id="bHome">الصفحة الرئيسة</button>
 </div>
 <div class="hint" style="text-align:center;margin-top:8px">التدرّب على الأخطاء لا يُحسب في علامتك. لحفظ بطاقة النتيجة التقط صورة للشاشة.</div>
@@ -324,8 +325,19 @@ $("bSubmit").onclick=()=>{const miss=ex.ans.filter(a=>a==null).length;$("mB").te
 $("mNo").onclick=()=>$("modal").classList.remove("on");
 $("mYes").onclick=()=>{$("modal").classList.remove("on");
  const s=ex.ids.reduce((a,id,i)=>a+(ex.ans[i]===BY[id].a?1:0),0),p=profile();
+ const examLabel=ex.kind==="min"?"الاختبار الوزاري الشامل":"الاختبار الشامل";
  last={ids:ex.ids,ans:ex.ans,s,n:ex.ids.length,kind:ex.kind,d:new Date().toLocaleDateString("ar-JO",{year:"numeric",month:"long",day:"numeric"})};
- p.tests.push({s,n:last.n,t:Date.now(),kind:ex.kind,cycle:ex.cycle});p.open=null;save(p);ex=null;result("all")};
+ p.tests.push({s,n:last.n,t:Date.now(),kind:ex.kind,cycle:ex.cycle});p.open=null;save(p);ex=null;
+ try{
+  const SB_URL="https://agosllfbhusscnwumuvy.supabase.co";
+  const SB_KEY="sb_publishable_S4IsUExFugmNFiw24bNpPw_iSz3wgv3";
+  fetch(SB_URL+"/rest/v1/results",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Prefer":"return=minimal"},
+   body:JSON.stringify({name:me.name,school:me.school,district:me.liwa||"الموقر",exam_type:examLabel,score:s,total:last.n})
+  }).catch(()=>{});
+ }catch(e){}
+ result("all")};
 
 function result(f){const r=last,pc=Math.round(r.s/r.n*100),msg=pc>=90?"ممتاز":pc>=75?"جيد جداً":pc>=60?"جيد":"تحتاج إلى مراجعة";
  $("card").innerHTML=`<div class="kufi" style="color:var(--gold);font-weight:700">المرجع الذهبي في تاريخ الأردن – بطاقة نتيجة</div><div class="kufi" style="color:var(--muted);font-size:14px">${r.kind==="min"?"الاختبار الوزاري الشامل":"الاختبار الشامل"}</div><div class="score">${r.s}<small> / ${r.n}</small></div><div class="kufi" style="font-weight:800;font-size:20px;color:var(--wine2)">${pc}% · ${msg}</div><dl><dt>الطالب</dt><dd>${esc(me.name)}</dd><dt>المدرسة</dt><dd>${esc(me.school)}${me.type==="out"?" – لواء "+esc(me.liwa):""}</dd><dt>التاريخ</dt><dd>${esc(r.d)}</dd></dl><div class="sig">الأستاذ وعد الوزان · 0799768092</div>`;
